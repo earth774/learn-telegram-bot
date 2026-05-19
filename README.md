@@ -4,7 +4,7 @@ Telegram bot on [Cloudflare Workers](https://developers.cloudflare.com/workers/)
 
 ## Prerequisites
 
-- Node.js 20+
+- Node.js 22+ (required by Wrangler 4)
 - [Cloudflare account](https://dash.cloudflare.com/sign-up)
 - Telegram bot token from [@BotFather](https://t.me/BotFather)
 
