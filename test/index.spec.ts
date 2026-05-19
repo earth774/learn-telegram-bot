@@ -6,6 +6,8 @@ import {
 } from "cloudflare:test";
 import { describe, it, expect } from "vitest";
 import worker from "../src/index";
+import { mockTelegramApi } from "./helpers/mock-telegram-api";
+import { startCommandUpdate } from "./helpers/telegram";
 
 const IncomingRequest = Request<unknown, IncomingRequestCfProperties>;
 
@@ -45,5 +47,31 @@ describe("Telegram webhook worker", () => {
 		});
 		expect(response.status).toBe(400);
 		expect(await response.text()).toBe("Invalid Telegram update");
+	});
+
+	it("handles /start and replies via Telegram API", async () => {
+		const telegram = mockTelegramApi();
+
+		try {
+			const response = await SELF.fetch("https://example.com", {
+				method: "POST",
+				headers: webhookHeaders,
+				body: JSON.stringify(startCommandUpdate()),
+			});
+
+			expect(response.status).toBe(200);
+			expect(telegram.calls.length).toBeGreaterThan(0);
+
+			const sendMessage = telegram.calls.find((call) =>
+				call.url.includes("sendMessage"),
+			);
+			expect(sendMessage).toBeDefined();
+
+			const body = sendMessage!.body as { chat_id: number; text: string };
+			expect(body.chat_id).toBe(123456789);
+			expect(body.text).toContain("สวัสดี");
+		} finally {
+			telegram.restore();
+		}
 	});
 });

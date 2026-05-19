@@ -1,2 +1,5 @@
+# Copy to .dev.vars and fill in real values (never commit .dev.vars)
+# Generate WEBHOOK_SECRET: openssl rand -hex 32
+
 BOT_TOKEN=your_bot_token_from_botfather
-WEBHOOK_SECRET=random_secret_for_setWebhook
+WEBHOOK_SECRET=your_random_webhook_secret
